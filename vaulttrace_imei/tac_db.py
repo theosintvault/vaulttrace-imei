@@ -8,6 +8,4 @@ TAC_DB = {
         "confidence": 0.95,
         "notes": ["High confidence TAC match"]
     },
-
-    # Add more TACs here
 }
