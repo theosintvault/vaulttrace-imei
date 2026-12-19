@@ -1,7 +1,7 @@
 from typing import Optional, List, Dict
 
 # Offline TAC prefix rules for major carriers
-# These are example prefixes — replace or extend with verified TAC data
+# These are example prefixes - replace or extend with verified TAC data
 CARRIER_RULES: List[Dict] = [
     {
         "name": "Verizon Wireless",
