@@ -4,7 +4,7 @@ setup(
     name="vaulttrace-imei",
     version="0.1.0",
     description="VaultTrace IMEI TAC decoder and carrier inference",
-    author="Nicole / The OSINT Vault",
+    author="Nicole Hurey",
     packages=find_packages(),
     install_requires=["requests>=2.31,<3"],
     entry_points={
