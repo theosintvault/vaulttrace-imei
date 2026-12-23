@@ -8,7 +8,7 @@
 
 # VaultTrace IMEI
 
-VaultTrace IMEI is a focused utility for analyzing IMEI identifiers and correlating TAC values with device intelligence. The tool is built for OSINT practitioners, forensic analysts, telecom researchers, and fraud investigators who need reliable IMEI interpretation without external dependencies. All processing is local and transparent.
+VaultTrace IMEI is a focused utility for analyzing IMEI identifiers and correlating TAC values with device intelligence. The tool is built for OSINT practitioners, forensic analysts, telecom researchers, and fraud investigators who need reproducible IMEI interpretation. The command-line decoder uses the bundled TAC data and runs locally.
 
 ## Overview
 
@@ -22,7 +22,8 @@ An IMEI contains a TAC block that identifies the device family. VaultTrace IMEI 
 - Confidence scoring for TAC matches
 - Optional carrier inference when available
 - Structured JSON output for automation and ingestion
-- Local-only operation with no network calls
+- Local command-line decoding using the bundled TAC dataset
+- Separate TAC lookup module with optional online lookup and cache updates
 - Basic anomaly detection with severity levels
 - CLI interface for single or multiple identifiers
 
