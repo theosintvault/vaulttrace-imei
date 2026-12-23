@@ -7,8 +7,8 @@ from .cli import decode_imei, main as _cli_main
 from .tac_lookup import basic_tac_profile
 from .carrier_ranges import infer_carrier
 
-__version__ = "1.0.0"
-__author__ = "Your Name or Org"
+__version__ = "0.1.0"
+__author__ = "Nicole Hurey"
 __license__ = "MIT"
 
 __all__ = (
