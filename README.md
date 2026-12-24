@@ -1,37 +1,47 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/status-active-success.svg" />
-  <img src="https://img.shields.io/badge/license-MIT-blue.svg" />
-  <img src="https://img.shields.io/badge/python-3.10+-yellow.svg" />
-  <img src="https://img.shields.io/badge/platform-linux%20%7C%20macos%20%7C%20windows-lightgrey.svg" />
-  <img src="https://img.shields.io/badge/imei-analysis-critical.svg" />
-</p>
-
 # VaultTrace IMEI
 
-VaultTrace IMEI is a focused utility for analyzing IMEI identifiers and correlating TAC values with device intelligence. The tool is built for OSINT practitioners, forensic analysts, telecom researchers, and fraud investigators who need reproducible IMEI interpretation. The command-line decoder uses the bundled TAC data and runs locally.
+VaultTrace IMEI parses an IMEI, checks its structure and Luhn checksum, extracts the TAC, and looks up the TAC in the bundled dataset. The local decoder does not need an internet connection.
 
-## Overview
+The result can include the manufacturer, model, device type, region, release year, match confidence, and anomaly flags when those fields are present in the data.
 
-An IMEI contains a TAC block that identifies the device family. VaultTrace IMEI extracts the TAC, validates the IMEI structure, and maps the TAC to manufacturer, model, region, device type, and release year using a local dataset. The tool also performs anomaly checks to highlight irregular or suspicious identifiers. The project is designed for environments where offline operation, reproducibility, and data integrity matter.
+## What it does
 
-## Features
+- Parses and validates IMEI values.
+- Extracts the TAC.
+- Looks up TAC records in the bundled dataset.
+- Returns device details when the dataset has a match.
+- Runs the available anomaly checks.
+- Exports structured JSON.
+- Includes a separate lookup module for optional online TAC lookups and cache updates.
 
-- Full IMEI parsing and Luhn checksum validation
-- TAC extraction and correlation with a local dataset
-- Manufacturer, model, region, device type, and release year identification
-- Confidence scoring for TAC matches
-- Optional carrier inference when available
-- Structured JSON output for automation and ingestion
-- Local command-line decoding using the bundled TAC dataset
-- Separate TAC lookup module with optional online lookup and cache updates
-- Basic anomaly detection with severity levels
-- CLI interface for single or multiple identifiers
+Carrier information is returned only when the available data supports it. A TAC match identifies a device model or family, not the person using the device.
 
-## Installation
+## Install
 
-Clone the repository and install in editable mode:
-
-```bash
+```sh
 git clone https://github.com/theosintvault/vaulttrace-imei.git
 cd vaulttrace-imei
-pip install -e .
+python -m pip install -e .
+```
+
+## Use
+
+Run the CLI help command to see the installed commands and arguments:
+
+```sh
+vaulttrace-imei --help
+```
+
+The bundled TAC dataset is used by the local decoder. The separate online lookup module makes network requests when you use it. Check its options before running it.
+
+## Data
+
+The bundled TAC data is stored in the repository. Check the dataset source and update information before relying on a match in a case report.
+
+## Tests
+
+Run the test suite from the repository root:
+
+```sh
+pytest
+```
